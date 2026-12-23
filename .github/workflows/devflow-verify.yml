@@ -1,0 +1,17 @@
+name: Devflow branch verification
+on:
+  push:
+    branches: ['codex/**']
+permissions:
+  contents: read
+jobs:
+  validation:
+    uses: ./.github/workflows/showcase-verify.yml
+  verify:
+    if: always()
+    needs: validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require successful validation of this revision
+        run: test "${{ needs.validation.result }}" = success
