@@ -1,5 +1,9 @@
 # Encore 售票平台交接
 
+## 2026-12-23 共用開發流程
+
+本次僅調整 AGENTS.md 與本交接。短分支先執行 showcase-verify.yml，審查與同版 verify 通過後才能快轉主線。沿用資料契約與部署保護。提交前核對變更範圍與 git diff --check，未在此工作目錄另跑本機建置。測試結果以同版 GitHub Actions 紀錄為準，後續核對發布狀態。
+
 ## 2026-11-18：乾淨展示資料（虛構活動與 Codex 產生的圖片）
 
 前一批 #10–#15 已由伺服器端受控切換並 merge（V25–V29 已在 main）。本 PR 不含 schema，未動 `backend/`、`infra/`。
